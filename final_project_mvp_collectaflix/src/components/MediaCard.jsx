@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useWantlist } from '../contexts/WantlistContext';
-import { useCart } from '../contexts/CartContext';
+import { useWantlist, useCart } from '../contexts/UserContext';
 import ErrorMessage from './ErrorMessage';
 
 function MediaCard({ media }) {

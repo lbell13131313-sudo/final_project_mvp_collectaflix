@@ -1,5 +1,5 @@
 import MediaGrid from '../components/MediaGrid';
-import { useWantlist } from '../contexts/WantlistContext';
+import { useWantlist } from '../contexts/UserContext';
 
 function WantlistPage() {
     const { wantlist } = useWantlist();

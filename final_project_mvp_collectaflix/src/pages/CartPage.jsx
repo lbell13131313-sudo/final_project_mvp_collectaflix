@@ -1,4 +1,4 @@
-import { useCart } from '../contexts/CartContext';
+import { useCart } from '../contexts/UserContext';
 import MediaGrid from '../components/MediaGrid';
 
 function CartPage() {
