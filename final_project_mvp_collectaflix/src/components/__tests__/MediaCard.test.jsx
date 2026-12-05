@@ -2,7 +2,8 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import MediaCard from '../MediaCard';
-import { useWantlist, useCart } from '../../contexts/UserContext';
+import { useWantlist } from '../../contexts/WantlistContext';
+import { useCart } from '../../contexts/CartContext';
 
 // mocks the context modules
 vi.mock('../../contexts/UserContext', () => ({

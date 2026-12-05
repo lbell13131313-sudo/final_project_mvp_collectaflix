@@ -19,8 +19,6 @@ import { searchMedia } from './services/MediaService';
 
 import { AuthProvider } from './contexts/AuthContext';
 
-import { UserProvider } from './contexts/UserContext';
-
 import Login from './components/Login';
 
 import ProtectedRoute from './components/ProtectedRoute';
@@ -53,48 +51,50 @@ function App() {
 
   return (
     <AuthProvider>
-      <UserProvider>
-        <BrowserRouter>
-          <div className="app">
-            <div className="desktop-only-element">
-              <Header onSearch={handleSearch} />
-            </div>
-            <div className="mobile-only-element">
-              <MobileHeader onSearch={handleSearch} />
-            </div>
-            <Routes>
-              <Route path="/" element={<ExplorePage searchResults={searchResults} />} />
-              <Route path="/cart" element={<CartPage />} />
-              <Route path="/collection" element={<CollectionPage />} />
-              <Route path="/wantlist" element={<WantlistPage />} />
-              <Route path="/login" element={<Login />} />
-              <Route
-                path="/admin"
-                element={
-                  <ProtectedRoute>
-                    <AdminPage />
-                  </ProtectedRoute>
-                }
-              />
+      <CartProvider>
+        <WantlistProvider>
+          <BrowserRouter>
+            <div className="app">
+              <div className="desktop-only-element">
+                <Header onSearch={handleSearch} />
+              </div>
+              <div className="mobile-only-element">
+                <MobileHeader onSearch={handleSearch} />
+              </div>
+              <Routes>
+                <Route path="/" element={<ExplorePage searchResults={searchResults} />} />
+                <Route path="/cart" element={<CartPage />} />
+                <Route path="/collection" element={<CollectionPage />} />
+                <Route path="/wantlist" element={<WantlistPage />} />
+                <Route path="/login" element={<Login />} />
+                <Route
+                  path="/admin"
+                  element={
+                    <ProtectedRoute>
+                      <AdminPage />
+                    </ProtectedRoute>
+                  }
+                />
 
-              {/* Catch-all 404 route */}
-              <Route
-                path="*"
-                element={
-                  <div style={{ padding: '2rem', textAlign: 'center' }}>
-                    <h2>404 - Page Not Found</h2>
-                    <p>The page you are looking for does not exist.</p>
-                    <Link to="/">Go back to Explore</Link>
-                  </div>
-                }
-              />
-            </Routes>
-            <div className="mobile-only-element">
-              <Taskbar />
+                {/* Catch-all 404 route */}
+                <Route
+                  path="*"
+                  element={
+                    <div style={{ padding: '2rem', textAlign: 'center' }}>
+                      <h2>404 - Page Not Found</h2>
+                      <p>The page you are looking for does not exist.</p>
+                      <Link to="/">Go back to Explore</Link>
+                    </div>
+                  }
+                />
+              </Routes>
+              <div className="mobile-only-element">
+                <Taskbar />
+              </div>
             </div>
-          </div>
-        </BrowserRouter>
-      </UserProvider>
+          </BrowserRouter>
+        </WantlistProvider>
+      </CartProvider>
     </AuthProvider>
   );
 };

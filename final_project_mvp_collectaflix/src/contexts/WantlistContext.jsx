@@ -1,4 +1,5 @@
 import { createContext, useState, useContext, useEffect } from 'react';
+import { useAuth } from './AuthContext';
 
 // creating the context for the wantlist
 const WantlistContext = createContext();
@@ -19,31 +20,85 @@ export function WantlistProvider({ children }) {
     return saved ? JSON.parse(saved) : [];
   });
 
+  const { user } = useAuth();
+
   useEffect(() => { // whenever wantlist changes, save to local storage
     localStorage.setItem('wantlist', JSON.stringify(wantlist)); 
   }, [wantlist]);
 
   const addToWantlist = (media) => {
-    if (!wantlist.some(m => m.id === media.id)) {
-      setWantlist(prev => [...prev, media]);
-    }
+    //if (!wantlist.some(m => m.id === media.id)) {
+      //setWantlist(prev => [...prev, media]);
+    //}
+
+    if (!user?.username) return;
+
+    setWantlist(prev => {
+      // access current user's array, if none exists defaults to empty
+      const userWantlist = prev[user.username] || [];
+
+      // Check if wantlist item is already saved for this specific user
+      if (userWantlist.some(m => m.id === media.id)) {
+        return prev;
+      }
+
+      // returns our updated state object
+      return {
+        ...prev,
+        [user.username]: [...userWantlist, wantlist],
+      };
+    });
   };
 
   // might need to change
   const removeFromWantlist = (mediaId) => {
-    setWantlist(prev => prev.filter(media => media.id !== mediaId));
+    //setWantlist(prev => prev.filter(media => media.id !== mediaId));
+
+    // Guard clause if user is not logged in
+    if (!user?.username) return;
+
+    setWantlist(prev => {
+      // access current user's array, if none exists defaults to empty
+      const userWantlist = prev[user.username] || [];
+
+      // returns our updated state object
+      return {
+        ...prev,
+        [user.username]: userWantlist.filter(media => media.id !== mediaId),
+      };
+    });
   };
 
   // might also need to change
   const isInWantlist = (mediaId) => {
-    return wantlist.some(media => media.id === mediaId);
+    //return wantlist.some(media => media.id === mediaId);
+
+    // Guard clause or fallback if user is not logged in
+    if (!user?.username) return false;
+
+    const userWantlist = wantlist[user.username] || [];
+    return userWantlist.some(media => media.id === mediaId);
+  };
+
+  const getUserWantlist = () => {
+    // Guard clause if user is not logged in or doesn't have a username
+    if (!user?.username) return [];
+
+    // Return the specific user's array, or an empty array fallback
+    return wantlist[user.username] || [];
+  };
+
+  const getAllUserWantlists = () => {
+    return wantlist;
   };
 
   const value = {
     wantlist,
     addToWantlist,
     removeFromWantlist,
-    isInWantlist
+    isInWantlist,
+    getUserWantlist,
+    getAllUserWantlists
   };
 
   return (
