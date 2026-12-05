@@ -2,9 +2,9 @@ import { useCart } from '../contexts/CartContext';
 import MediaGrid from '../components/MediaGrid';
 
 function CartPage() {
-    const { cart } = useCart();
+    const { getUserCart } = useCart();
 
-    console.log('Cart contents:', cart);
+    console.log('Cart contents:', getUserCart());
 
     const cartTotal = () => {
         //const total = cart.reduce((sum, listing) => sum + listing.lowestPrice, 0);
@@ -29,9 +29,9 @@ function CartPage() {
                 <p>Movies or shows you are purchasing</p>
                 {/* passes the cart as a prop */}
             </div>
-            {cart.length > 0 ? (
+            {getUserCart().length > 0 ? (
                 <>
-                    <MediaGrid medias={cart} />
+                    <MediaGrid medias={getUserCart()} />
                     <h1> Total: {cartTotal()}</h1>
                 </>
             ) : (

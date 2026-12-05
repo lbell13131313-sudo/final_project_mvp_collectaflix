@@ -17,7 +17,7 @@ export function useCart() {
 export function CartProvider({ children }) {
   const [cart, setCart] = useState(() => { // checks the local storage for the cart, if it cannot be found, returns an empty cart
     const saved = localStorage.getItem('cart');
-    return saved ? JSON.parse(saved) : [];
+    return saved ? JSON.parse(saved) : {};
   });
 
   const { user } = useAuth();
@@ -46,7 +46,7 @@ export function CartProvider({ children }) {
       // returns our updated state object
       return {
         ...prev,
-        [user.username]: [...userCart, cart],
+        [user.username]: [...userCart, media],
       };
     });
   };
