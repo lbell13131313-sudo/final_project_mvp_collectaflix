@@ -17,7 +17,7 @@ export function useWantlist() {
 export function WantlistProvider({ children }) {
   const [wantlist, setWantlist] = useState(() => { // checks the local storage for the wantlist, if it cannot be found, returns an empty wantlist
     const saved = localStorage.getItem('wantlist');
-    return saved ? JSON.parse(saved) : [];
+    return saved ? JSON.parse(saved) : {};
   });
 
   const { user } = useAuth();
