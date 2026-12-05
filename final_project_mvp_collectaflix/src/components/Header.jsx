@@ -1,6 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../contexts/AuthContext';
 
 function Header({ onSearch }) {
     const [searchQuery, setSearchQuery] = useState('');
@@ -33,6 +33,9 @@ function Header({ onSearch }) {
                     <Link to="/collection" className="nav-link">Collection</Link>
                     <Link to="/wantlist" className="nav-link">Wantlist</Link>
                     <Link to="/cart" className="nav-link">Cart</Link>
+
+                    {/* if isAdmin is true then this link will appear */}
+                    {isAdmin() && <Link to="/admin" className={`nav-link ${location.pathname === '/admin' ? 'active' : ''}`}> Admin </Link>}
 
                     {/* will change classname stuff */}
                     {isAuthenticated ? (
