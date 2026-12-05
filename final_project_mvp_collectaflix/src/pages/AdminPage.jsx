@@ -1,10 +1,10 @@
 import MediaGrid from '../components/MediaGrid';
-import { getAllUserWantlists } from '../contexts/UserContext';
+import { useWantlist } from '../contexts/UserContext';
 import { useAuth } from '../contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
 
 function AdminPage() {
-    const { allWantlists } = getAllUserWantlists();
+    const { allWantlists } = useWantlist();
 
     const { isAdmin } = useAuth();
 
