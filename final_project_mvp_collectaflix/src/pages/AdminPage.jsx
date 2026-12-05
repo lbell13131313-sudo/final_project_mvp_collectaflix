@@ -1,6 +1,6 @@
 import MediaGrid from '../components/MediaGrid';
 import { getAllUserWantlists } from '../contexts/UserContext';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
 
 function AdminPage() {

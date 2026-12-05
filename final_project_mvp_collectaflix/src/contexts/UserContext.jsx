@@ -4,10 +4,18 @@ import { useAuth } from './AuthContext';
 const  UserContext = createContext();
 
 // creates a custom hook for consuming the context
-export function useUser() {
-  const context = useContext(UserContext);
+export function useWantlist() {
+  const context = useContext(WantlistContext);
   if (!context) {
-    throw new Error('useUser must be used within UserProvider');
+    throw new Error('useWantlist must be used within WantlistProvider');
+  }
+  return context;
+};
+
+export function useCart() {
+  const context = useContext(CartContext);
+  if (!context) {
+    throw new Error('useCart must be used within CartProvider');
   }
   return context;
 };
