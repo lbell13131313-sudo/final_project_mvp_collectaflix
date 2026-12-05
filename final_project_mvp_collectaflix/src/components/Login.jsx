@@ -25,8 +25,8 @@ function Login() {
     // In a real app, this would validate against a backend
     try {
       login(username, password, selectedRole);
-      // Redirect to saved articles after successful login
-      navigate('/saved');
+      // Redirect to explore page after successful login
+      navigate('/');
     } catch (err) {
       setError('Login failed. Please try again.');
     }
@@ -35,8 +35,8 @@ function Login() {
   return (
     <div className="login-container">
       <div className="login-card">
-        <h2>Login to NewsReader</h2>
-        <p className="login-subtitle">Access your personalized news experience</p>
+        <h2>Login to Collectaflix</h2>
+        <p className="login-subtitle">Log your Movie and TV collection</p>
 
         {error && <div className="error-message">{error}</div>}
 
