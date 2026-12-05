@@ -9,7 +9,7 @@ function CartPage() {
     const cartTotal = () => {
         //const total = cart.reduce((sum, listing) => sum + listing.lowestPrice, 0);
 
-         const total = (cart || []).reduce((sum, item) => {
+         const total = (getUserCart() || []).reduce((sum, item) => {
             const rawPrice = item?.listing?.lowestPrice ?? 0;
             const cleanPrice = Number(String(rawPrice).replace(/[^0-9.-]+/g, ''));
 
