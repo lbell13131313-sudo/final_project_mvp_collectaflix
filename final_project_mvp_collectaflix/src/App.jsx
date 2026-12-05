@@ -6,6 +6,7 @@ import Header from './components/Header';
 import MobileHeader from './components/MobileHeader';
 import Taskbar from './components/Taskbar';
 
+import AdminPage from './pages/AdminPage';
 import CartPage from './pages/CartPage';
 import CollectionPage from './pages/CollectionPage';
 import ExplorePage from './pages/ExplorePage';
@@ -21,6 +22,8 @@ import { AuthProvider } from './contexts/AuthContext';
 import { UserProvider } from './contexts/UserContext';
 
 import Login from './components/Login';
+
+import ProtectedRoute from './components/ProtectedRoute';
 
 import ErrorMessage from './components/ErrorMessage';
 
@@ -65,6 +68,14 @@ function App() {
               <Route path="/collection" element={<CollectionPage />} />
               <Route path="/wantlist" element={<WantlistPage />} />
               <Route path="/login" element={<Login />} />
+              <Route
+                path="/admin"
+                element={
+                  <ProtectedRoute>
+                    <AdminPage />
+                  </ProtectedRoute>
+                }
+              />
 
               {/* Catch-all 404 route */}
               <Route
