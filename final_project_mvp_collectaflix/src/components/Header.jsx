@@ -1,5 +1,6 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
+import { useAuth } from '../context/AuthContext';
 
 function Header({ onSearch }) {
     const [searchQuery, setSearchQuery] = useState('');
@@ -16,6 +17,14 @@ function Header({ onSearch }) {
         }
     };
 
+    const { user, isAuthenticated, logout, isAdmin } = useAuth();
+    const navigate = useNavigate();
+
+    const handleLogout = () => {
+        logout();
+        navigate('/');
+    };
+
     return (
         <header className="header">
             <div className="header-content">
@@ -24,6 +33,23 @@ function Header({ onSearch }) {
                     <Link to="/collection" className="nav-link">Collection</Link>
                     <Link to="/wantlist" className="nav-link">Wantlist</Link>
                     <Link to="/cart" className="nav-link">Cart</Link>
+
+                    {/* will change classname stuff */}
+                    {isAuthenticated ? (
+                        <div className="user-info">
+                            <span className="username">👤 {user.username}</span>
+                            {isAdmin() && (
+                                <span className="admin-badge">Admin</span>
+                            )}
+                            <button onClick={handleLogout} className="logout-button">
+                                Logout
+                            </button>
+                        </div>
+                    ) : (
+                        <Link to="/login" className="nav-link">
+                            Login
+                        </Link>
+                    )}
                 </nav>
 
                 <div className="search-container">
