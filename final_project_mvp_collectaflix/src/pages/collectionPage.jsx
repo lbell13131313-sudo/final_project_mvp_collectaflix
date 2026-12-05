@@ -1,13 +1,17 @@
 import { useState, useEffect } from 'react';
 import MediaGrid from '../components/MediaGrid';
 
-const CollectionPage = () => {
-    const [inCollection, setInCollection] = useState([]);
+import { useCollection } from '../contexts/CollectionContext';
 
-    useEffect(() => { // if media are added to collection, they get added to the array
-        const collection = JSON.parse(localStorage.getItem('inCollection')) || [];
-        setInCollection(collection);
-    }, []);
+const CollectionPage = () => {
+    const { getUserCollection } = useCollection();
+
+    //const [inCollection, setInCollection] = useState([]);
+
+    //useEffect(() => { // if media are added to collection, they get added to the array
+        //const collection = JSON.parse(localStorage.getItem('inCollection')) || [];
+        //setInCollection(collection);
+    //}, []);
 
     return (
         <main className="main-content">
@@ -15,8 +19,8 @@ const CollectionPage = () => {
                 <h2>My Collection</h2>
                 <p>The movies and shows in your collection</p>
             </div>
-            {inCollection.length > 0 ? (
-                <MediaGrid medias={inCollection} />
+            {getUserCollection().length > 0 ? (
+                <MediaGrid medias={getUserCollection()} />
             ) : (
                 <div className="empty-state">
                     <p>No movies or shows in collection! Start adding some from the explore page!</p>
