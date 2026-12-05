@@ -5,7 +5,7 @@ const  UserContext = createContext();
 
 // creates a custom hook for consuming the context
 export function useWantlist() {
-  const context = useContext(WantlistContext);
+  const context = useContext(UserContext);
   if (!context) {
     throw new Error('useWantlist must be used within WantlistProvider');
   }
@@ -13,7 +13,7 @@ export function useWantlist() {
 };
 
 export function useCart() {
-  const context = useContext(CartContext);
+  const context = useContext(UserContext);
   if (!context) {
     throw new Error('useCart must be used within CartProvider');
   }
