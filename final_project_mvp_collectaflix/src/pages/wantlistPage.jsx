@@ -11,8 +11,8 @@ function WantlistPage() {
                 <p>Movies or shows you want to add to your collection</p>
                 {/* passes the wantlist as a prop */}
             </div>
-            {getUserWantlist.length > 0 ? (
-                <MediaGrid medias={getUserWantlist} />
+            {getUserWantlist().length > 0 ? (
+                <MediaGrid medias={getUserWantlist()} />
             ) : (
                 <div className="empty-state">
                     <p>You wantlist is empty. Add movies and shows from the explore page to get started!</p>
