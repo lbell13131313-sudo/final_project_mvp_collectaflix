@@ -45,7 +45,7 @@ export function WantlistProvider({ children }) {
       // returns our updated state object
       return {
         ...prev,
-        [user.username]: [...userWantlist, wantlist],
+        [user.username]: [...userWantlist, media],
       };
     });
   };
