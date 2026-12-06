@@ -1,4 +1,6 @@
+import { Link, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
+import { useAuth } from '../contexts/AuthContext';
 
 function MobileHeader({ onSearch }) {
     const [searchQuery, setSearchQuery] = useState('');
@@ -13,6 +15,14 @@ function MobileHeader({ onSearch }) {
         if (e.key === 'Enter') {
             handleSearch();
         }
+    };
+
+    const { user, isAuthenticated, logout, isAdmin } = useAuth();
+    const navigate = useNavigate();
+
+    const handleLogout = () => {
+        logout();
+        navigate('/');
     };
 
     return (
@@ -31,6 +41,25 @@ function MobileHeader({ onSearch }) {
                         Search
                     </button>
                 </div>
+
+                <nav className="nav-links">
+                    {/* will change classname stuff */}
+                    {isAuthenticated ? (
+                        <div className="user-info">
+                            <span className="username">👤 {user.username}</span>
+                            {isAdmin() && (
+                                <span className="admin-badge">Admin</span>
+                            )}
+                            <button onClick={handleLogout} className="logout-button">
+                                Logout
+                            </button>
+                        </div>
+                    ) : (
+                        <Link to="/login" className="nav-link">
+                            Login
+                        </Link>
+                    )}
+                </nav>
             </div>
         </header>
     );

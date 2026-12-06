@@ -22,8 +22,8 @@ function AdminPage() {
                 <p>Movies or shows all users want to add to your collection</p>
                 {/* passes the AllWantlists as a prop */}
             </div>
-            {allWantlists.length > 0 ? (
-                <MediaGrid medias={allWantlists} />
+            {allWantlists().length > 0 ? (
+                <MediaGrid medias={allWantlists()} />
             ) : (
                 <div className="empty-state">
                     <p>All wantlists are empty. Add movies and shows from the explore page to get started!</p>

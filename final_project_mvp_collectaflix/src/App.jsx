@@ -2,9 +2,17 @@ import { useState } from 'react';
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import './App.css';
 
+import ErrorMessage from './components/ErrorMessage';
 import Header from './components/Header';
+import Login from './components/Login';
 import MobileHeader from './components/MobileHeader';
+import ProtectedRoute from './components/ProtectedRoute';
 import Taskbar from './components/Taskbar';
+
+import { AuthProvider } from './contexts/AuthContext';
+import { CartProvider } from './contexts/CartContext';
+import { CollectionProvider } from './contexts/CollectionContext';
+import { WantlistProvider } from './contexts/WantlistContext';
 
 import AdminPage from './pages/AdminPage';
 import CartPage from './pages/CartPage';
@@ -12,19 +20,7 @@ import CollectionPage from './pages/CollectionPage';
 import ExplorePage from './pages/ExplorePage';
 import WantlistPage from './pages/WantlistPage';
 
-import { WantlistProvider } from './contexts/WantlistContext';
-import { CartProvider } from './contexts/CartContext';
-import { CollectionProvider } from './contexts/CollectionContext';
-
 import { searchMedia } from './services/MediaService'; 
-
-import { AuthProvider } from './contexts/AuthContext';
-
-import Login from './components/Login';
-
-import ProtectedRoute from './components/ProtectedRoute';
-
-import ErrorMessage from './components/ErrorMessage';
 
 function App() {
   const [searchResults, setSearchResults] = useState(null);
@@ -65,10 +61,6 @@ function App() {
                 </div>
                 <Routes>
                   <Route path="/" element={<ExplorePage searchResults={searchResults} />} />
-                  <Route path="/cart" element={<CartPage />} />
-                  <Route path="/collection" element={<CollectionPage />} />
-                  <Route path="/wantlist" element={<WantlistPage />} />
-                  <Route path="/login" element={<Login />} />
                   <Route
                     path="/admin"
                     element={
@@ -77,6 +69,10 @@ function App() {
                       </ProtectedRoute>
                     }
                   />
+                  <Route path="/cart" element={<CartPage />} />
+                  <Route path="/collection" element={<CollectionPage />} />
+                  <Route path="/login" element={<Login />} />
+                  <Route path="/wantlist" element={<WantlistPage />} />
 
                   {/* Catch-all 404 route */}
                   <Route
