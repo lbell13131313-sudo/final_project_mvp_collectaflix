@@ -52,7 +52,7 @@ export function CollectionProvider({ children }) {
     // Guard clause if user is not logged in
     if (!user?.username) return;
 
-    setCart(prev => {
+    setCollection(prev => {
       // access current user's array, if none exists defaults to empty
       const userCollection = prev[user.username] || [];
 
