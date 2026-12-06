@@ -27,7 +27,7 @@ function CartPage() {
             <div className="content-header">
                 <h2>My Cart</h2>
                 <p>Movies or shows you are purchasing</p>
-                {/* passes the cart as a prop */}
+                {/* passes the getUserCart as a prop */}
             </div>
             {getUserCart().length > 0 ? (
                 <>
