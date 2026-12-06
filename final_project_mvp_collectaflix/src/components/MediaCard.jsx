@@ -1,12 +1,14 @@
 import { useState, useEffect } from 'react';
 import { useWantlist } from '../contexts/WantlistContext';
 import { useCart } from '../contexts/CartContext';
+import { useCollection } from '../contexts/CollectionContext';
 import ErrorMessage from './ErrorMessage';
 
 function MediaCard({ media }) {
     const { addToWantlist, removeFromWantlist, isInWantlist } = useWantlist();
     const { addToCart, removeFromCart, isInCart } = useCart();
-    const [inCollection, setInCollection] = useState(false);
+    const { addToCollection, removeFromCollection, isInCollection } = useCollection();
+    //const [inCollection, setInCollection] = useState(false);
     const [error, setError] = useState(null);
     // check if the media is already in the wantlist 
     const inWantlist = isInWantlist(media.id);
@@ -14,45 +16,68 @@ function MediaCard({ media }) {
     // check if media is in the cart
     const inCart = isInCart(media.id);
 
-    useEffect(() => { // uses localstorage to find the media that the user has in their collection
-        const collection = JSON.parse(localStorage.getItem('inCollection')) || [];
-        const isMediaInCollection = collection.some(col => col.id === media.id);
-        setInCollection(isMediaInCollection);
-    }, [media.id]);
+    // check if media is in collection
+    const inCollection = isInCollection(media.id);
 
-    const toggleInCollection = () => { // uses localstorage to set media as in collection or no longer in collection
-        try {
-            const collection = JSON.parse(localStorage.getItem('inCollection')) || [];
+    //useEffect(() => { // uses localstorage to find the media that the user has in their collection
+        //const collection = JSON.parse(localStorage.getItem('inCollection')) || [];
+        //const isMediaInCollection = collection.some(col => col.id === media.id);
+        //setInCollection(isMediaInCollection);
+    //}, [media.id]);
+
+    //const toggleInCollection = () => { // uses localstorage to set media as in collection or no longer in collection
+        //try {
+            //const collection = JSON.parse(localStorage.getItem('inCollection')) || [];
       
-            if (inCollection) {
-                const updatedCollection = collection.filter((col) => col.id !== media.id);
-                localStorage.setItem('inCollection', JSON.stringify(updatedCollection));
-                setInCollection(false);
-            } else {
+            //if (inCollection) {
+                //const updatedCollection = collection.filter((col) => col.id !== media.id);
+                //localStorage.setItem('inCollection', JSON.stringify(updatedCollection));
+                //setInCollection(false);
+            //} else {
                 // Prevent duplicates just in case
-                const exists = collection.some((col) => col.id === media.id);
-                const updatedCollection = exists ? collection : [...collection, media];
-                localStorage.setItem('inCollection', JSON.stringify(updatedCollection));
-                setInCollection(true);
+                //const exists = collection.some((col) => col.id === media.id);
+                //const updatedCollection = exists ? collection : [...collection, media];
+                //localStorage.setItem('inCollection', JSON.stringify(updatedCollection));
+                //setInCollection(true);
+            //}
+        //} catch (err) {
+            //setError('Failed to update collection in localStorage.');
+        //}
+    //};
+
+    const handleCollectionClick = () => { // toggles whether an item is in the collection or not
+        try {
+            if (inCollection) {
+                removeFromCollection(media.id);
+            } else {
+                addToCollection(media);
             }
         } catch (err) {
             setError('Failed to update collection in localStorage.');
         }
-    };
+    }
 
     const handleWantlistClick = () => { // toggles whether an item is in the wantlist or not
-        if (inWantlist) {
-            removeFromWantlist(media.id);
-        } else {
-            addToWantlist(media);
+        try {
+            if (inWantlist) {
+                removeFromWantlist(media.id);
+            } else {
+                addToWantlist(media);
+            }
+        } catch (err) {
+            setError('Failed to update wantlist in localStorage.');
         }
     };
 
     const handleCartClick = () => { // toggles whether an item is in the cart or not
-        if (inCart) {
-            removeFromCart(media.id);
-        } else {
-            addToCart(media);
+        try {
+            if (inCart) {
+                removeFromCart(media.id);
+            } else {
+                addToCart(media);
+            }
+        } catch (err) {
+            setError('Failed to update cart in localStorage.');
         }
     };
 
@@ -86,7 +111,7 @@ function MediaCard({ media }) {
                     <strong>Price: ${media.listing.lowestPrice.toFixed(2)}</strong>
                     <strong>Available Copies: {media.listing.forSaleCount}</strong>
                 </div>
-                <button className={`collection-button ${inCollection ? 'collected' : ''}`} onClick={toggleInCollection}>
+                <button className={`collection-button ${inCollection ? 'collected' : ''}`} onClick={handleCollectionClick}>
                     {inCollection ? '♥ Remove from Collection' : '♡ Add to Collection'}
                 </button>
                 

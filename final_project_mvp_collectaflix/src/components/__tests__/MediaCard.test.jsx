@@ -4,14 +4,19 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import MediaCard from '../MediaCard';
 import { useWantlist } from '../../contexts/WantlistContext';
 import { useCart } from '../../contexts/CartContext';
+import { useCollection } from '../../contexts/CollectionContext';
 
 // mocks the context modules
-vi.mock('../../contexts/UserContext', () => ({
+vi.mock('../../contexts/WantlistContext', () => ({
   useWantlist: vi.fn(),
 }));
 
-vi.mock('../../contexts/UserContext', () => ({
+vi.mock('../../contexts/CartContext', () => ({
   useCart: vi.fn(),
+}));
+
+vi.mock('../../contexts/CollectionContext', () => ({
+  useCollection: vi.fn(),
 }));
 
 describe('MediaCard', () => {
@@ -37,6 +42,10 @@ describe('MediaCard', () => {
   const mockRemoveFromCart = vi.fn();
   const mockIsInCart = vi.fn();
 
+  const mockAddToCollection = vi.fn();
+  const mockRemoveFromCollection = vi.fn();
+  const mockIsInCollection = vi.fn();
+
   beforeEach(() => {
     vi.clearAllMocks();
     localStorage.clear();
@@ -44,6 +53,7 @@ describe('MediaCard', () => {
     // Default context return values (item not in wantlist or cart)
     mockIsInWantlist.mockReturnValue(false);
     mockIsInCart.mockReturnValue(false);
+    mockIsInCollection.mockReturnValue(false);
 
     useWantlist.mockReturnValue({
       addToWantlist: mockAddToWantlist,
@@ -55,6 +65,12 @@ describe('MediaCard', () => {
       addToCart: mockAddToCart,
       removeFromCart: mockRemoveFromCart,
       isInCart: mockIsInCart,
+    });
+
+    useCollection.mockReturnValue({
+      addToCollection: mockAddToCollection,
+      removeFromCollection: mockRemoveFromCollection,
+      isInCollection: mockIsInCollection,
     });
   });
 
@@ -88,7 +104,7 @@ describe('MediaCard', () => {
     expect(screen.getByText('2008')).toBeInTheDocument();
   });
 
-  describe('Collection (localStorage) behavior', () => {
+  /* describe('Collection (localStorage) behavior', () => {
     it('adds and removes media from localStorage when collection button is clicked', async () => {
       const user = userEvent.setup();
       render(<MediaCard media={mockMedia} />);
@@ -123,6 +139,25 @@ describe('MediaCard', () => {
       await user.click(screen.getByRole('button', { name: /add to collection/i }));
 
       expect(screen.getByText('Failed to update collection in localStorage.')).toBeInTheDocument();
+    });
+  }); */
+
+  describe('Collection context interactions', () => {
+    it('calls addToCollection when item is not in Collection', async () => {
+      const user = userEvent.setup();
+      render(<MediaCard media={mockMedia} />);
+
+      await user.click(screen.getByRole('button', { name: /add to Collection/i }));
+      expect(mockAddToCollection).toHaveBeenCalledWith(mockMedia);
+    });
+
+    it('calls removeFromCollection when item is already in Collection', async () => {
+      const user = userEvent.setup();
+      mockIsInCollection.mockReturnValue(true);
+      render(<MediaCard media={mockMedia} />);
+
+      await user.click(screen.getByRole('button', { name: /remove from Collection/i }));
+      expect(mockRemoveFromCollection).toHaveBeenCalledWith(mockMedia.id);
     });
   });
 
