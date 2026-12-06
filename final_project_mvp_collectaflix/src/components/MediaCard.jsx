@@ -29,7 +29,7 @@ function MediaCard({ media }) {
         } catch (err) {
             setError('Failed to update collection in localStorage.');
         }
-    }
+    };
 
     const handleWantlistClick = () => { // toggles whether an item is in the wantlist or not
         try {
