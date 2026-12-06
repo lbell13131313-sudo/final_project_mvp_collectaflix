@@ -19,32 +19,6 @@ function MediaCard({ media }) {
     // check if media is in collection
     const inCollection = isInCollection(media.id);
 
-    //useEffect(() => { // uses localstorage to find the media that the user has in their collection
-        //const collection = JSON.parse(localStorage.getItem('inCollection')) || [];
-        //const isMediaInCollection = collection.some(col => col.id === media.id);
-        //setInCollection(isMediaInCollection);
-    //}, [media.id]);
-
-    //const toggleInCollection = () => { // uses localstorage to set media as in collection or no longer in collection
-        //try {
-            //const collection = JSON.parse(localStorage.getItem('inCollection')) || [];
-      
-            //if (inCollection) {
-                //const updatedCollection = collection.filter((col) => col.id !== media.id);
-                //localStorage.setItem('inCollection', JSON.stringify(updatedCollection));
-                //setInCollection(false);
-            //} else {
-                // Prevent duplicates just in case
-                //const exists = collection.some((col) => col.id === media.id);
-                //const updatedCollection = exists ? collection : [...collection, media];
-                //localStorage.setItem('inCollection', JSON.stringify(updatedCollection));
-                //setInCollection(true);
-            //}
-        //} catch (err) {
-            //setError('Failed to update collection in localStorage.');
-        //}
-    //};
-
     const handleCollectionClick = () => { // toggles whether an item is in the collection or not
         try {
             if (inCollection) {
