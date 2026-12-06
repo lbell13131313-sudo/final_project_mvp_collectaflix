@@ -6,6 +6,8 @@ import { useNavigate } from 'react-router-dom';
 function AdminPage() {
     const { getAllUserWantlists } = useWantlist();
 
+    const allUserWantlists = getAllUserWantlists();
+
     const { isAdmin } = useAuth();
 
     const navigate = useNavigate();
@@ -22,11 +24,22 @@ function AdminPage() {
                 <p>Movies or shows all users want to add to your collection</p>
                 {/* passes the getAllUserWantlists as a prop */}
             </div>
-            {getAllUserWantlists().length > 0 ? (
-                <MediaGrid medias={getAllUserWantlists()} />
-            ) : (
+            {allUserWantlists.length === 0 ? (
                 <div className="empty-state">
-                    <p>All wantlists are empty. Add movies and shows from the explore page to get started!</p>
+                    <p>No users have saved any items to their wantlist.</p>
+                </div>
+            ) : (
+                <div>
+                    {Object.entries(allUserWantlists).map(([username, items]) => (
+                        <div key={username}>
+                            <h3>{username}'s Wantlist</h3>
+                            <ul>
+                                {items.map((item) => (
+                                    <li key={item.id}>{item.title}</li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))}
                 </div>
             )}
         </main>
