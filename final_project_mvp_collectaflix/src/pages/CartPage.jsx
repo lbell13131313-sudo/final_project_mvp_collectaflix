@@ -29,16 +29,18 @@ function CartPage() {
                 <p>Movies or shows you are purchasing</p>
                 {/* passes the getUserCart as a prop */}
             </div>
-            {getUserCart().length > 0 ? (
-                <>
-                    <MediaGrid medias={getUserCart()} />
-                    <h1> Total: {cartTotal()}</h1>
-                </>
-            ) : (
-                <div className="empty-state">
-                    <p>You cart is empty. Add movies and shows from the explore page to get started!</p>
-                </div>
-            )}
+            <div className="total">
+                {getUserCart().length > 0 ? (
+                    <>
+                        <MediaGrid medias={getUserCart()} />
+                        <h1 className="total"> Total: {cartTotal()}</h1>
+                    </>
+                ) : (
+                    <div className="empty-state">
+                        <p>You cart is empty. Add movies and shows from the explore page to get started!</p>
+                    </div>
+                )}
+            </div>
         </main>
     );
 };

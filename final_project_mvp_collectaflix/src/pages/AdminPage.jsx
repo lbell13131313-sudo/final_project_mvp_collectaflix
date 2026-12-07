@@ -21,8 +21,8 @@ function AdminPage() {
         <main className="main-content">
             <div className="content-header">
                 <h2>All Wantlists</h2>
-                <p>Movies or shows all users want to add to your collection</p>
-                {/* passes the getAllUserWantlists as a prop */}
+                <p>Movies or shows each user wants to add to their collection</p>
+                {/* passes the allUserWantlists as a prop */}
             </div>
             {allUserWantlists.length === 0 ? (
                 <div className="empty-state">
