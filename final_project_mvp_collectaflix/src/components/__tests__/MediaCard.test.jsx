@@ -104,44 +104,6 @@ describe('MediaCard', () => {
     expect(screen.getByText('2008')).toBeInTheDocument();
   });
 
-  /* describe('Collection (localStorage) behavior', () => {
-    it('adds and removes media from localStorage when collection button is clicked', async () => {
-      const user = userEvent.setup();
-      render(<MediaCard media={mockMedia} />);
-
-      const collectionBtn = screen.getByRole('button', { name: /add to collection/i });
-
-      // Add to collection
-      await user.click(collectionBtn);
-      expect(screen.getByRole('button', { name: /remove from collection/i })).toBeInTheDocument();
-      expect(JSON.parse(localStorage.getItem('inCollection'))).toEqual([mockMedia]);
-
-      // Remove from collection
-      await user.click(screen.getByRole('button', { name: /remove from collection/i }));
-      expect(screen.getByRole('button', { name: /add to collection/i })).toBeInTheDocument();
-      expect(JSON.parse(localStorage.getItem('inCollection'))).toEqual([]);
-    });
-
-    it('initializes as collected if media is already in localStorage', () => {
-      localStorage.setItem('inCollection', JSON.stringify([mockMedia]));
-      render(<MediaCard media={mockMedia} />);
-
-      expect(screen.getByRole('button', { name: /remove from collection/i })).toBeInTheDocument();
-    });
-
-    it('renders ErrorMessage when localStorage throws an error', async () => {
-      const user = userEvent.setup();
-      vi.spyOn(Storage.prototype, 'setItem').mockImplementationOnce(() => {
-        throw new Error('QuotaExceededError');
-      });
-
-      render(<MediaCard media={mockMedia} />);
-      await user.click(screen.getByRole('button', { name: /add to collection/i }));
-
-      expect(screen.getByText('Failed to update collection in localStorage.')).toBeInTheDocument();
-    });
-  }); */
-
   describe('Collection context interactions', () => {
     it('calls addToCollection when item is not in Collection', async () => {
       const user = userEvent.setup();
