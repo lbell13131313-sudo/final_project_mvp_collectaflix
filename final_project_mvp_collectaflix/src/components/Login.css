@@ -7,7 +7,7 @@
 }
 
 .login-card {
-  background: white;
+  background: rgb(190, 190, 190);
   border-radius: 8px;
   border: 1px solid #e0e0e0;
   padding: 40px;
@@ -22,7 +22,7 @@
 }
 
 .login-subtitle {
-  color: #666;
+  color: #424242;
   margin-bottom: 24px;
   font-size: 0.875rem;
 }
@@ -83,6 +83,6 @@
 
 .demo-accounts p {
   font-size: 0.875rem;
-  color: #666;
+  color: #424242;
   margin-bottom: 4px;
 }
