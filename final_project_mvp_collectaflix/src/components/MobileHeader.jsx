@@ -1,7 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
-import logo from '../assets/logo.png';
+import logo from '../assets/logoSmall.png';
 
 function MobileHeader({ onSearch }) {
     const [searchQuery, setSearchQuery] = useState('');
@@ -40,7 +40,7 @@ function MobileHeader({ onSearch }) {
                         onKeyDown={handleKeyDown}
                     />
                     <button className="search-button" onClick={handleSearch}>
-                        Search
+                        🔍
                     </button>
                 </div>
 
