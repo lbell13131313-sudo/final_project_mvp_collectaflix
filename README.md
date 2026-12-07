@@ -33,3 +33,10 @@ This app makes use of 1 API database, the TMDB api. You can find the database at
 ![Cart page](./screenshots/cart.png)
 ![Admin page](./screenshots/admin.png)
 ![Mobile view of app](./screenshots/mobile.png)
+
+When deploying Collectaflix to Vercel, I had to change a few settings to get it to work. I had to change the framework preset to "Vite". I also had to change the root directory to "final_project_mvp_collectaflix". Lastly I had to add in the environmental variables of VITE_TMDB_API_KEY and VITE_TMDB_BASE_URL. All of these allowed the deployment to work properly.
+
+Deployment Link:
+https://final-app-dev-2.vercel.app
+
+If I were to have more time to work on this project, I would made it so you'd be able to choose what format you are adding to collection, wantlist, or cart for each movie. This would make it feel more like Discogs and improve the functionality of the app. I'd also expand on the admin page, making it show more than just ever wantlist.
