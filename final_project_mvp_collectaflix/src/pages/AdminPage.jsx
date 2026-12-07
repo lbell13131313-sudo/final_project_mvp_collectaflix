@@ -33,7 +33,7 @@ function AdminPage() {
                     {Object.entries(allUserWantlists).map(([username, items]) => (
                         <div key={username}>
                             <h3>{username}'s Wantlist</h3>
-                            <ul>
+                            <ul style={{ listStyleType: 'none'}}>
                                 {items.map((item) => (
                                     <li key={item.id}>{item.title}</li>
                                 ))}
