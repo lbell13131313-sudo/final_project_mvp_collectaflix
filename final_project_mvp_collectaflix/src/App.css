@@ -193,7 +193,13 @@ body {
 .media-rating {
   font-size: 1rem;
   color: #ffd700;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
   font-weight: bold;
+  text-shadow: 
+    -1px -1px 0 #000,  
+     1px -1px 0 #000,
+    -1px  1px 0 #000,
+     1px  1px 0 #000;
 }
 
 .media-year {
