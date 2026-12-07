@@ -3,7 +3,7 @@ import { describe, it, expect, vi } from 'vitest';
 import MediaGrid from '../MediaGrid';
 
 // Mock MediaCard to isolate MediaGrid unit tests
-vi.mock('./MediaCard', () => ({
+vi.mock('../MediaCard', () => ({
   default: ({ media }) => (
     <div data-testid="media-card">{media.title}</div>
   ),

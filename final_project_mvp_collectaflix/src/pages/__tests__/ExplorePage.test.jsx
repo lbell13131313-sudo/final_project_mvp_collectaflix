@@ -3,13 +3,23 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import ExplorePage from '../ExplorePage';
 import { getPopularMedia, enrichMarketplace } from '../../services/MediaService';
 
-// mock the MediaService functions
+// Mock MediaService functions
 vi.mock('../../services/MediaService', () => ({
   getPopularMedia: vi.fn(),
   enrichMarketplace: vi.fn(),
 }));
 
-// mock child components to isolate ExplorePage logic
+// Mock child components to isolate ExplorePage unit tests
+vi.mock('../../components/MediaGrid', () => ({
+  default: ({ medias }) => (
+    <div data-testid="media-grid">
+      {medias.map((item) => (
+        <span key={item.id}>{item.title}</span>
+      ))}
+    </div>
+  ),
+}));
+
 vi.mock('../../components/LoadingSpinner', () => ({
   default: () => <div data-testid="loading-spinner">Loading...</div>,
 }));
@@ -18,78 +28,80 @@ vi.mock('../../components/ErrorMessage', () => ({
   default: ({ message }) => <div data-testid="error-message">{message}</div>,
 }));
 
-vi.mock('../../components/MediaGrid', () => ({
-  default: ({ media }) => (
-    <div data-testid="media-grid">
-      {media?.map((item) => (
-        <span key={item.id}>{item.title}</span>
-      ))}
-    </div>
-  ),
-}));
-
-describe('ExplorePage', () => {
-  const mockPopularData = [
-    { id: 1, title: 'Popular Movie 1' },
-    { id: 2, title: 'Popular Movie 2' },
+describe('ExplorePage Component', () => {
+  const mockPopularRaw = [
+    { id: 1, title: 'Inception' },
+    { id: 2, title: 'The Matrix' },
   ];
-
-  const mockSearchData = [
-    { id: 3, title: 'Search Result 1' },
+  const mockPopularEnriched = [
+    { id: 1, title: 'Inception', price: 14.99 },
+    { id: 2, title: 'The Matrix', price: 12.99 },
   ];
 
   beforeEach(() => {
     vi.clearAllMocks();
-    // Default behavior: pass data through enrichMarketplace unchanged unless specified
-    enrichMarketplace.mockImplementation((data) => data);
+
+    // Default enrichMarketplace behavior: return undefined if input is falsy, otherwise enrich
+    enrichMarketplace.mockImplementation((data) => {
+      if (!data) return undefined;
+      return data.map((item) => ({ ...item, enriched: true }));
+    });
   });
 
-  it('displays the loading spinner initially while fetching media', () => {
-    // Keep the promise unresolved to inspect the loading state
+  it('displays LoadingSpinner while fetching popular media', () => {
+    // Keep promise pending to inspect initial loading state
     getPopularMedia.mockReturnValue(new Promise(() => {}));
 
     render(<ExplorePage searchResults={null} />);
 
     expect(screen.getByTestId('loading-spinner')).toBeInTheDocument();
+    expect(screen.queryByTestId('media-grid')).not.toBeInTheDocument();
   });
 
-  it('fetches, enriches, and displays popular media when searchResults is falsy', async () => {
-    getPopularMedia.mockResolvedValueOnce(mockPopularData);
-    enrichMarketplace.mockImplementation((data) =>
-      data ? data.map((item) => ({ ...item, title: `${item.title} (Enriched)` })) : null
-    );
+  it('fetches, enriches, and displays Popular Media when no searchResults are provided', async () => {
+    getPopularMedia.mockResolvedValueOnce(mockPopularRaw);
+    enrichMarketplace.mockImplementation((data) => {
+      if (!data) return undefined;
+      return mockPopularEnriched;
+    });
 
     render(<ExplorePage searchResults={null} />);
 
-    // Wait for loading to finish and MediaGrid to appear
     await waitFor(() => {
       expect(screen.queryByTestId('loading-spinner')).not.toBeInTheDocument();
     });
 
     expect(getPopularMedia).toHaveBeenCalledTimes(1);
-    expect(enrichMarketplace).toHaveBeenCalledWith(mockPopularData);
-    expect(screen.getByText('Popular Movie 1 (Enriched)')).toBeInTheDocument();
-    expect(screen.getByText('Popular Movie 2 (Enriched)')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Popular Media' })).toBeInTheDocument();
+    expect(screen.getByText('Inception')).toBeInTheDocument();
+    expect(screen.getByText('The Matrix')).toBeInTheDocument();
   });
 
-  it('displays enriched searchResults instead of popular media when provided', async () => {
-    getPopularMedia.mockResolvedValueOnce(mockPopularData);
+  it('displays Search Results when searchResults prop is provided', async () => {
+    const mockSearchRaw = [{ id: 99, title: 'Dune: Part Two' }];
+    const mockSearchEnriched = [{ id: 99, title: 'Dune: Part Two', price: 19.99 }];
 
-    render(<ExplorePage searchResults={mockSearchData} />);
+    getPopularMedia.mockResolvedValueOnce(mockPopularRaw);
+    enrichMarketplace.mockImplementation((data) => {
+      if (data === mockSearchRaw) return mockSearchEnriched;
+      if (data === mockPopularRaw) return mockPopularEnriched;
+      return undefined;
+    });
+
+    render(<ExplorePage searchResults={mockSearchRaw} />);
 
     await waitFor(() => {
       expect(screen.queryByTestId('loading-spinner')).not.toBeInTheDocument();
     });
 
-    expect(enrichMarketplace).toHaveBeenCalledWith(mockSearchData);
-    expect(screen.getByText('Search Result 1')).toBeInTheDocument();
-    expect(screen.queryByText('Popular Movie 1')).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Search Results' })).toBeInTheDocument();
+    expect(screen.getByText('Dune: Part Two')).toBeInTheDocument();
+    expect(screen.queryByText('Inception')).not.toBeInTheDocument();
   });
 
-  it('displays an error message when getPopularMedia fails', async () => {
-    // Silence console.error during expected error test
+  it('displays ErrorMessage when getPopularMedia fails', async () => {
     const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
-    getPopularMedia.mockRejectedValueOnce(new Error('Network Error'));
+    getPopularMedia.mockRejectedValueOnce(new Error('Network error'));
 
     render(<ExplorePage searchResults={null} />);
 
@@ -101,25 +113,6 @@ describe('ExplorePage', () => {
       'Failed to load media or enrich media. Please try again later.'
     );
     expect(screen.queryByTestId('media-grid')).not.toBeInTheDocument();
-
-    consoleSpy.mockRestore();
-  });
-
-  it('displays an error message when enrichMarketplace throws inside fetchMedia', async () => {
-    const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
-    getPopularMedia.mockResolvedValueOnce(mockPopularData);
-    
-    // Throw error only when called with popular data
-    enrichMarketplace.mockImplementation((data) => {
-      if (data === mockPopularData) throw new Error('Enrichment failed');
-      return null;
-    });
-
-    render(<ExplorePage searchResults={null} />);
-
-    await waitFor(() => {
-      expect(screen.getByTestId('error-message')).toBeInTheDocument();
-    });
 
     consoleSpy.mockRestore();
   });

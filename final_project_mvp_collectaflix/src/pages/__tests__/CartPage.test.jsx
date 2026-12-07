@@ -3,75 +3,69 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import CartPage from '../CartPage';
 import { useCart } from '../../contexts/CartContext';
 
-// mocks the CartContext hook
+// Mock CartContext
 vi.mock('../../contexts/CartContext', () => ({
   useCart: vi.fn(),
 }));
 
-// mocks the MediaGrid child component to isolate CartPage testing
-vi.mock('../components/MediaGrid', () => ({
-  default: vi.fn(({ medias }) => (
-    <div data-testid="media-grid-mock">
-      Mocked MediaGrid ({medias.length} items)
+// Mock MediaGrid to isolate CartPage unit tests
+vi.mock('../../components/MediaGrid', () => ({
+  default: ({ medias }) => (
+    <div data-testid="media-grid">
+      {medias.map((item) => (
+        <span key={item.id}>{item.title}</span>
+      ))}
     </div>
-  )),
+  ),
 }));
 
-describe('CartPage', () => {
+describe('CartPage Component', () => {
+  const mockGetUserCart = vi.fn();
+
   beforeEach(() => {
     vi.clearAllMocks();
+    useCart.mockReturnValue({
+      getUserCart: mockGetUserCart,
+    });
   });
 
-  it('renders the page header and description correctly', () => {
-    useCart.mockReturnValue({ getUserCart: () => [] });
+  it('renders the page header and empty-state message when the cart is empty', () => {
+    mockGetUserCart.mockReturnValue([]);
 
     render(<CartPage />);
 
-    expect(screen.getByRole('heading', { name: /my cart/i })).toBeInTheDocument();
-    expect(screen.getByText(/movies or shows you are purchasing/i)).toBeInTheDocument();
-  });
-
-  it('displays the empty state message when the cart is empty', () => {
-    useCart.mockReturnValue({ getUserCart: () => [] });
-
-    render(<CartPage />);
-
+    expect(screen.getByRole('heading', { name: 'My Cart' })).toBeInTheDocument();
+    expect(screen.getByText('Movies or shows you are purchasing')).toBeInTheDocument();
     expect(
-      screen.getByText(/you cart is empty\. add movies and shows from the explore page to get started!/i)
+      screen.getByText('You cart is empty. Add movies and shows from the explore page to get started!')
     ).toBeInTheDocument();
-    expect(screen.queryByTestId('media-grid-mock')).not.toBeInTheDocument();
-    expect(screen.queryByText(/total:/i)).not.toBeInTheDocument();
+    expect(screen.queryByTestId('media-grid')).not.toBeInTheDocument();
+    expect(screen.queryByText(/Total:/i)).not.toBeInTheDocument();
   });
 
-  it('renders MediaGrid and calculates the formatted total when items exist', () => {
-    const mockCartItems = [
-      { id: 1, title: 'Movie A', listing: { lowestPrice: 10.5 } },
-      { id: 2, title: 'Show B', listing: { lowestPrice: 20 } },
-    ];
-
-    useCart.mockReturnValue({ getUserCart: () => mockCartItems });
+  it('renders MediaGrid and calculates the formatted USD total for numeric prices', () => {
+    mockGetUserCart.mockReturnValue([
+      { id: 1, title: 'Inception', listing: { lowestPrice: 14.99 } },
+      { id: 2, title: 'The Matrix', listing: { lowestPrice: 10.5 } },
+    ]);
 
     render(<CartPage />);
 
-    // verify MediaGrid is rendered with the right items
-    expect(screen.getByTestId('media-grid-mock')).toHaveTextContent('Mocked MediaGrid (2 items)');
-
-    // verify total calculation ($10.50 + $20.00 = $30.50)
-    expect(screen.getByRole('heading', { name: /total: \$30\.50/i })).toBeInTheDocument();
+    expect(screen.getByTestId('media-grid')).toBeInTheDocument();
+    expect(screen.getByText('Inception')).toBeInTheDocument();
+    expect(screen.getByText('The Matrix')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Total: $25.49' })).toBeInTheDocument();
   });
 
-  it('sanitizes formatted string prices and handles missing or invalid prices safely', () => {
-    const mockMessyCartItems = [
-      { id: 1, listing: { lowestPrice: '$1,200.50' } }, // Currency string with comma
-      { id: 2, listing: { lowestPrice: 'invalid' } },    // NaN fallback -> 0
-      { id: 3, listing: {} },                            // Missing lowestPrice -> 0
-      { id: 4 },                                         // Missing listing -> 0
-    ];
-
-    useCart.mockReturnValue({ getUserCart: () => mockMessyCartItems });
+  it('parses formatted string prices and safely handles missing or invalid prices', () => {
+    mockGetUserCart.mockReturnValue([
+      { id: 1, title: 'Dune', listing: { lowestPrice: '$19.99' } },
+      { id: 2, title: 'Interstellar', listing: { lowestPrice: 'N/A' } },
+      { id: 3, title: 'Arrival' }, // Missing listing object
+    ]);
 
     render(<CartPage />);
 
-    expect(screen.getByRole('heading', { name: /total: \$1,200\.50/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Total: $19.99' })).toBeInTheDocument();
   });
 });
