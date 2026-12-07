@@ -1,17 +1,9 @@
-import { useState, useEffect } from 'react';
 import MediaGrid from '../components/MediaGrid';
 
 import { useCollection } from '../contexts/CollectionContext';
 
 const CollectionPage = () => {
     const { getUserCollection } = useCollection();
-
-    //const [inCollection, setInCollection] = useState([]);
-
-    //useEffect(() => { // if media are added to collection, they get added to the array
-        //const collection = JSON.parse(localStorage.getItem('inCollection')) || [];
-        //setInCollection(collection);
-    //}, []);
 
     return (
         <main className="main-content">

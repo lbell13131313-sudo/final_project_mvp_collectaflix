@@ -1,4 +1,3 @@
-import MediaGrid from '../components/MediaGrid';
 import { useWantlist } from '../contexts/WantlistContext';
 import { useAuth } from '../contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
