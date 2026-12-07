@@ -27,10 +27,6 @@ export function CartProvider({ children }) {
   }, [cart]);
 
   const addToCart = (media) => {
-    //if (!cart.some(m => m.id === media.id)) {
-      //setCart(prev => [...prev, media]);
-    //}
-
     // Guard clause if user is not logged in
     if (!user?.username) return;
 
@@ -51,10 +47,7 @@ export function CartProvider({ children }) {
     });
   };
 
-  // might need to change
   const removeFromCart = (mediaId) => {
-    //setCart(prev => prev.filter(media => media.id !== mediaId));
-
     // Guard clause if user is not logged in
     if (!user?.username) return;
 
@@ -70,10 +63,7 @@ export function CartProvider({ children }) {
     });
   };
 
-  // might also need to change
   const isInCart = (mediaId) => {
-    //return cart.some(media => media.id === mediaId);
-
     // Guard clause or fallback if user is not logged in
     if (!user?.username) return false;
 

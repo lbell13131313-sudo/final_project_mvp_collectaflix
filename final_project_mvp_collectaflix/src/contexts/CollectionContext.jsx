@@ -47,7 +47,6 @@ export function CollectionProvider({ children }) {
     });
   };
 
-  // might need to change
   const removeFromCollection = (mediaId) => {
     // Guard clause if user is not logged in
     if (!user?.username) return;
@@ -64,7 +63,6 @@ export function CollectionProvider({ children }) {
     });
   };
 
-  // might also need to change
   const isInCollection = (mediaId) => {
     // Guard clause or fallback if user is not logged in
     if (!user?.username) return false;

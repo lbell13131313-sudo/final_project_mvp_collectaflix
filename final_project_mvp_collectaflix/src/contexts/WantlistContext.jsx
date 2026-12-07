@@ -27,10 +27,6 @@ export function WantlistProvider({ children }) {
   }, [wantlist]);
 
   const addToWantlist = (media) => {
-    //if (!wantlist.some(m => m.id === media.id)) {
-      //setWantlist(prev => [...prev, media]);
-    //}
-
     if (!user?.username) return;
 
     setWantlist(prev => {
@@ -50,10 +46,7 @@ export function WantlistProvider({ children }) {
     });
   };
 
-  // might need to change
   const removeFromWantlist = (mediaId) => {
-    //setWantlist(prev => prev.filter(media => media.id !== mediaId));
-
     // Guard clause if user is not logged in
     if (!user?.username) return;
 
@@ -69,7 +62,6 @@ export function WantlistProvider({ children }) {
     });
   };
 
-  // might also need to change
   const isInWantlist = (mediaId) => {
     //return wantlist.some(media => media.id === mediaId);
 
