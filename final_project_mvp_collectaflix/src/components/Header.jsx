@@ -1,6 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
+import logo from '../assets/logo.png';
 
 function Header({ onSearch }) {
     const [searchQuery, setSearchQuery] = useState('');
@@ -27,6 +28,7 @@ function Header({ onSearch }) {
 
     return (
         <header className="header">
+            <img src={logo} alt="Collectaflix Logo" />
             <div className="header-content">
                 <nav className="nav-links">
                     <Link to="/" className="nav-link">Explore</Link>

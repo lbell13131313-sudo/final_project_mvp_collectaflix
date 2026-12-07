@@ -1,6 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
+import logo from '../assets/logo.png';
 
 function MobileHeader({ onSearch }) {
     const [searchQuery, setSearchQuery] = useState('');
@@ -27,6 +28,7 @@ function MobileHeader({ onSearch }) {
 
     return (
         <header className="header">
+            <img src={logo} alt="Collectaflix Logo" />
             <div className="header-content">
                 <div className="search-container">
                     <input 
